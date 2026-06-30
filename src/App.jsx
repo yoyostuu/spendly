@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, LayoutDashboard, History, BarChart3, Settings as SettingsIcon, Sun, Moon } from 'lucide-react';
+import { Sparkles, LayoutDashboard, History, BarChart3, Settings as SettingsIcon, Sun, Moon, X } from 'lucide-react';
 import Onboarding from './components/Onboarding';
 import Dashboard from './components/Dashboard';
 import QuickLogModal from './components/QuickLogModal';

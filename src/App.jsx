@@ -27,6 +27,7 @@ export default function App() {
   });
 
   const [user, setUser] = useState(() => {
+<<<<<<< HEAD
     try {
       const savedUser = localStorage.getItem('spendly_user');
       if (savedUser) {
@@ -57,6 +58,15 @@ export default function App() {
       console.error('Error parsing local storage data:', e);
     }
     return DEFAULT_DATA;
+=======
+    const savedUser = localStorage.getItem('spendly_user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  const [data, setData] = useState(() => {
+    const savedData = localStorage.getItem('spendly_data');
+    return savedData ? JSON.parse(savedData) : DEFAULT_DATA;
+>>>>>>> 5431640ca263a1147b7e1bd49d016744e060e9b4
   });
 
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -123,11 +133,19 @@ export default function App() {
       });
     } else if (hasServerHistory) {
       // Existing server history -> restore cloud history
+<<<<<<< HEAD
       setData({ ...DEFAULT_DATA, ...serverData });
       showToast('Restored your cloud data! ✓');
     } else {
       if (serverData) {
         setData({ ...DEFAULT_DATA, ...serverData });
+=======
+      setData(serverData);
+      showToast('Restored your cloud data! ✓');
+    } else {
+      if (serverData) {
+        setData(serverData);
+>>>>>>> 5431640ca263a1147b7e1bd49d016744e060e9b4
       }
       showToast('Logged in & Synced! ✓');
     }
